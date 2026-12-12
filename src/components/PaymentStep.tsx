@@ -1,9 +1,5 @@
 import { useState, type FormEvent } from "react";
-import {
-  chargeFakeCard,
-  formatPan,
-  type PaymentError,
-} from "../domain/payment";
+import { chargeFakeCard, formatPan, type PaymentError } from "../domain/payment";
 import type { UIStrings } from "../lib/i18n";
 
 interface Props {
@@ -58,7 +54,9 @@ export function PaymentStep({
 
   return (
     <section className="panel payment-step" aria-labelledby="payment-heading" aria-busy={busy}>
-      <h2 id="payment-heading">{strings.paymentHeading}</h2>
+      <h2 id="payment-heading" tabIndex={-1}>
+        {strings.paymentHeading}
+      </h2>
       <p className="demo-banner">{strings.paymentDemoLabel}</p>
       <p>{strings.paymentIntro}</p>
       <p className="test-cards">{strings.paymentTestCards}</p>
@@ -139,7 +137,12 @@ export function PaymentStep({
           </p>
         )}
         <div className="step-actions">
-          <button type="button" className="button button-secondary" onClick={onBack} disabled={busy}>
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={onBack}
+            disabled={busy}
+          >
             {strings.back}
           </button>
           <button type="submit" className="button" disabled={busy}>

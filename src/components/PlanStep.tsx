@@ -14,7 +14,9 @@ export function PlanStep({ plan, onChange, strings, locale, onContinue }: Props)
   const price = pricePlan(plan);
   return (
     <section className="panel plan-step" aria-labelledby="plan-heading">
-      <h2 id="plan-heading">{strings.planHeading}</h2>
+      <h2 id="plan-heading" tabIndex={-1}>
+        {strings.planHeading}
+      </h2>
       <p>{strings.planIntro}</p>
       <fieldset className="plan-fieldset">
         <legend>{strings.durationLegend}</legend>
@@ -70,7 +72,12 @@ export function PlanStep({ plan, onChange, strings, locale, onContinue }: Props)
           {strings.upfrontLabel}
         </label>
       </fieldset>
-      <div className="price-summary" role="region" aria-live="polite" aria-label={strings.priceLive}>
+      <div
+        className="price-summary"
+        role="region"
+        aria-live="polite"
+        aria-label={strings.priceLive}
+      >
         <h3>{strings.priceHeading}</h3>
         <dl>
           <div>

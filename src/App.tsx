@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ConfirmStep } from "./components/ConfirmStep";
 import { DetailsStep } from "./components/DetailsStep";
 import { PaymentStep } from "./components/PaymentStep";
@@ -75,6 +75,16 @@ export function App({ now, paymentDelayMs = 600 }: AppProps) {
     setWizard(resolved);
     return resolved;
   }
+
+  // Move focus to the new step heading when the step changes (button, wizard Back or browser
+  // Back/Forward). The old button leaves with the old step, so focus would fall back to <body>.
+  // The first render only records the step, so opening ?step=details does not steal focus.
+  const shownStep = useRef(wizard.step);
+  useEffect(() => {
+    if (shownStep.current === wizard.step) return;
+    shownStep.current = wizard.step;
+    document.getElementById(wizard.step + "-heading")?.focus();
+  }, [wizard.step]);
 
   useEffect(() => applyTheme(theme), [theme]);
   useEffect(

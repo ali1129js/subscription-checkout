@@ -16,7 +16,9 @@ export function ConfirmStep({ plan, details, orderNumber, onBack, strings, local
   const price = pricePlan(plan);
   return (
     <section className="panel confirm-step" aria-labelledby="confirm-heading">
-      <h2 id="confirm-heading">{strings.confirmHeading}</h2>
+      <h2 id="confirm-heading" tabIndex={-1}>
+        {strings.confirmHeading}
+      </h2>
       <p>{strings.confirmIntro}</p>
       <p className="order-number">
         <span>{strings.orderNumberLabel}</span>

@@ -1,5 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { validateDetails, type Details, type DetailsDraft, type DetailsField } from "../domain/details";
+import {
+  validateDetails,
+  type Details,
+  type DetailsDraft,
+  type DetailsField,
+} from "../domain/details";
 import type { UIStrings } from "../lib/i18n";
 
 interface Props {
@@ -37,7 +42,9 @@ export function DetailsStep({ details, onChange, onBack, onContinue, strings }: 
 
   return (
     <section className="panel details-step" aria-labelledby="details-heading">
-      <h2 id="details-heading">{strings.detailsHeading}</h2>
+      <h2 id="details-heading" tabIndex={-1}>
+        {strings.detailsHeading}
+      </h2>
       <p>{strings.detailsIntro}</p>
       <form onSubmit={handleSubmit} noValidate>
         <div className="field">
@@ -50,7 +57,10 @@ export function DetailsStep({ details, onChange, onBack, onContinue, strings }: 
             value={details.name}
             aria-invalid={showErrors && Boolean(errors.name)}
             aria-describedby={showErrors && errors.name ? "details-name-error" : undefined}
-            onChange={(event) => { setAccepted(false); onChange({ ...details, name: event.target.value }); }}
+            onChange={(event) => {
+              setAccepted(false);
+              onChange({ ...details, name: event.target.value });
+            }}
           />
           {message("name") && (
             <p id="details-name-error" className="field-error" role="alert">
@@ -68,7 +78,10 @@ export function DetailsStep({ details, onChange, onBack, onContinue, strings }: 
             value={details.email}
             aria-invalid={showErrors && Boolean(errors.email)}
             aria-describedby={showErrors && errors.email ? "details-email-error" : undefined}
-            onChange={(event) => { setAccepted(false); onChange({ ...details, email: event.target.value }); }}
+            onChange={(event) => {
+              setAccepted(false);
+              onChange({ ...details, email: event.target.value });
+            }}
           />
           {message("email") && (
             <p id="details-email-error" className="field-error" role="alert">
@@ -84,8 +97,13 @@ export function DetailsStep({ details, onChange, onBack, onContinue, strings }: 
               type="checkbox"
               checked={details.termsAccepted}
               aria-invalid={showErrors && Boolean(errors.termsAccepted)}
-              aria-describedby={showErrors && errors.termsAccepted ? "details-terms-error" : undefined}
-              onChange={(event) => { setAccepted(false); onChange({ ...details, termsAccepted: event.target.checked }); }}
+              aria-describedby={
+                showErrors && errors.termsAccepted ? "details-terms-error" : undefined
+              }
+              onChange={(event) => {
+                setAccepted(false);
+                onChange({ ...details, termsAccepted: event.target.checked });
+              }}
             />
             {strings.termsLabel}
           </label>
