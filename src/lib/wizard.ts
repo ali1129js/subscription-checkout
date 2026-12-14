@@ -37,7 +37,8 @@ export const DEFAULT_WIZARD: WizardState = {
 
 export function parseStepParam(search: string): WizardStep | null {
   const step = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("step");
-  if (step === "plan" || step === "details" || step === "payment" || step === "confirm") return step;
+  if (step === "plan" || step === "details" || step === "payment" || step === "confirm")
+    return step;
   return null;
 }
 

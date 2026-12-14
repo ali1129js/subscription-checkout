@@ -71,6 +71,8 @@ describe("Wizard flow", () => {
     expect(screen.getByText(/CB-/).textContent).toBe(order);
 
     window.history.back();
-    expect(await screen.findByRole("heading", { name: strings.paymentHeading })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: strings.paymentHeading }),
+    ).toBeInTheDocument();
   });
 });

@@ -7,9 +7,7 @@ import { KEYS } from "../lib/storage";
 describe("App shell", () => {
   it("renders the fictional company and defaults to Graphite and English", () => {
     render(<App />);
-    expect(
-      screen.getByRole("heading", { name: "CloudBox Storage", level: 1 }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "CloudBox Storage", level: 1 })).toBeInTheDocument();
     expect(screen.getByText(/fictional cloud storage subscription checkout/)).toBeInTheDocument();
     expect(document.documentElement.dataset.theme).toBe("graphite");
     expect(document.documentElement.lang).toBe("en");
@@ -48,8 +46,6 @@ describe("App shell", () => {
     expect(screen.getByRole("heading", { name: "Wählen Sie Ihren Plan" })).toBeInTheDocument();
     expect(localStorage.getItem(KEYS.locale)).toBe(JSON.stringify("de"));
     await user.click(screen.getByRole("button", { name: "EN" }));
-    expect(
-      screen.getByRole("heading", { name: "CloudBox Storage", level: 1 }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "CloudBox Storage", level: 1 })).toBeInTheDocument();
   });
 });

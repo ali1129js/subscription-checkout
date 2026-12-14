@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_DETAILS } from "../domain/details";
 import { DEFAULT_PLAN } from "../domain/plan";
-import {
-  makeOrderNumber,
-  normalizeWizard,
-  parseStepParam,
-  searchWithStep,
-} from "./wizard";
+import { makeOrderNumber, normalizeWizard, parseStepParam, searchWithStep } from "./wizard";
 
 describe("wizard helpers", () => {
   it("reads and writes the step query param", () => {
@@ -30,7 +25,11 @@ describe("wizard helpers", () => {
   });
 
   it("refuses confirmation until the demo payment has succeeded", () => {
-    const details = { name: "Ada Lovelace", email: "ada@example.com", termsAccepted: true as const };
+    const details = {
+      name: "Ada Lovelace",
+      email: "ada@example.com",
+      termsAccepted: true as const,
+    };
     const unpaid = normalizeWizard({
       step: "confirm",
       plan: DEFAULT_PLAN,
@@ -50,11 +49,17 @@ describe("wizard helpers", () => {
   });
 
   it("builds a stable, non-numeric order number from the same inputs", () => {
-    const details = { name: "Ada Lovelace", email: "ada@example.com", termsAccepted: true as const };
+    const details = {
+      name: "Ada Lovelace",
+      email: "ada@example.com",
+      termsAccepted: true as const,
+    };
     const now = new Date("2026-11-22T12:00:00.000Z");
     const first = makeOrderNumber(details, DEFAULT_PLAN, now);
     expect(first).toMatch(/^CB-[A-Z0-9]{4}-[A-Z0-9]{3}$/);
     expect(makeOrderNumber(details, DEFAULT_PLAN, now)).toBe(first);
-    expect(makeOrderNumber({ ...details, email: "other@example.com" }, DEFAULT_PLAN, now)).not.toBe(first);
+    expect(makeOrderNumber({ ...details, email: "other@example.com" }, DEFAULT_PLAN, now)).not.toBe(
+      first,
+    );
   });
 });

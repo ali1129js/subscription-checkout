@@ -11,7 +11,11 @@ describe("validateDetails", () => {
       expect(empty.errors.termsAccepted).toBe(true);
     }
 
-    const badEmail = validateDetails({ name: "Ada Lovelace", email: "not-an-email", termsAccepted: true });
+    const badEmail = validateDetails({
+      name: "Ada Lovelace",
+      email: "not-an-email",
+      termsAccepted: true,
+    });
     expect(badEmail.ok).toBe(false);
     if (!badEmail.ok) {
       expect(badEmail.errors.email).toBe(true);

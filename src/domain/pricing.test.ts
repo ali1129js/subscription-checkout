@@ -10,13 +10,48 @@ import {
 } from "./pricing";
 
 const cases: { plan: PlanConfig; subtotal: number; discount: number; total: number }[] = [
-  { plan: { durationMonths: 3, storageGb: 5, payUpfront: false }, subtotal: 1197, discount: 0, total: 1197 },
-  { plan: { durationMonths: 3, storageGb: 5, payUpfront: true }, subtotal: 1197, discount: 119, total: 1078 },
-  { plan: { durationMonths: 6, storageGb: 10, payUpfront: false }, subtotal: 4194, discount: 0, total: 4194 },
-  { plan: { durationMonths: 6, storageGb: 10, payUpfront: true }, subtotal: 4194, discount: 419, total: 3775 },
-  { plan: { durationMonths: 12, storageGb: 50, payUpfront: false }, subtotal: 17988, discount: 0, total: 17988 },
-  { plan: { durationMonths: 12, storageGb: 50, payUpfront: true }, subtotal: 17988, discount: 1798, total: 16190 },
-  { plan: { durationMonths: 12, storageGb: 5, payUpfront: true }, subtotal: 4788, discount: 478, total: 4310 },
+  {
+    plan: { durationMonths: 3, storageGb: 5, payUpfront: false },
+    subtotal: 1197,
+    discount: 0,
+    total: 1197,
+  },
+  {
+    plan: { durationMonths: 3, storageGb: 5, payUpfront: true },
+    subtotal: 1197,
+    discount: 119,
+    total: 1078,
+  },
+  {
+    plan: { durationMonths: 6, storageGb: 10, payUpfront: false },
+    subtotal: 4194,
+    discount: 0,
+    total: 4194,
+  },
+  {
+    plan: { durationMonths: 6, storageGb: 10, payUpfront: true },
+    subtotal: 4194,
+    discount: 419,
+    total: 3775,
+  },
+  {
+    plan: { durationMonths: 12, storageGb: 50, payUpfront: false },
+    subtotal: 17988,
+    discount: 0,
+    total: 17988,
+  },
+  {
+    plan: { durationMonths: 12, storageGb: 50, payUpfront: true },
+    subtotal: 17988,
+    discount: 1798,
+    total: 16190,
+  },
+  {
+    plan: { durationMonths: 12, storageGb: 5, payUpfront: true },
+    subtotal: 4788,
+    discount: 478,
+    total: 4310,
+  },
 ];
 
 describe("pricePlan", () => {

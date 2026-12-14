@@ -12,7 +12,8 @@ describe("Plan selection", () => {
     const user = userEvent.setup();
     render(<App />);
     const summary = screen.getByRole("region", { name: strings.priceLive });
-    const total = () => within(summary).getByText(strings.priceTotal).closest("div")?.querySelector("dd");
+    const total = () =>
+      within(summary).getByText(strings.priceTotal).closest("div")?.querySelector("dd");
     const initial = pricePlan({ durationMonths: 3, storageGb: 5, payUpfront: false });
     expect(total()).toHaveTextContent(formatCents(initial.totalCents, "en"));
 
@@ -22,7 +23,9 @@ describe("Plan selection", () => {
 
     const next = pricePlan({ durationMonths: 12, storageGb: 50, payUpfront: true });
     expect(total()).toHaveTextContent(formatCents(next.totalCents, "en"));
-    expect(within(summary).getByText(`−${formatCents(next.discountCents, "en")}`)).toBeInTheDocument();
+    expect(
+      within(summary).getByText(`−${formatCents(next.discountCents, "en")}`),
+    ).toBeInTheDocument();
   });
 
   it("lets a keyboard user change duration, storage and the upfront option", async () => {

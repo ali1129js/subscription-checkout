@@ -18,7 +18,9 @@
           if (theme !== "khaki" && theme !== "graphite" && theme !== "midnight") theme = "graphite";
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme === "khaki" ? "light" : "dark";
-          var locale = JSON.parse(localStorage.getItem("subscription-checkout.v1.locale") || '"en"');
+          var locale = JSON.parse(
+            localStorage.getItem("subscription-checkout.v1.locale") || '"en"',
+          );
           if (locale === "de" || locale === "en") document.documentElement.lang = locale;
         } catch (e) {
           document.documentElement.dataset.theme = "graphite";

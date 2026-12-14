@@ -90,7 +90,8 @@ export const STRINGS: Record<LocaleName, UIStrings> = {
     comingSoonHeading: "Plan selection is next",
     comingSoonBody:
       "This is the app shell: themes, motion and language. Choosing a storage plan and checking out will land in the following updates.",
-    fictionalNote: "CloudBox Storage is a fictional product. This is not a real checkout and no payment is taken.",
+    fictionalNote:
+      "CloudBox Storage is a fictional product. This is not a real checkout and no payment is taken.",
     planHeading: "Choose your plan",
     planIntro: "Pick a term, a storage size and whether to pay the full term up front for 10% off.",
     durationLegend: "Duration",
@@ -109,7 +110,8 @@ export const STRINGS: Record<LocaleName, UIStrings> = {
     continue: "Continue",
     back: "Back",
     detailsHeading: "Your details",
-    detailsIntro: "We only use these in this browser for the demo checkout. Nothing is sent to a server.",
+    detailsIntro:
+      "We only use these in this browser for the demo checkout. Nothing is sent to a server.",
     nameLabel: "Full name",
     emailLabel: "Email",
     termsLabel: "I agree to the fictional terms of this demo",
@@ -135,8 +137,7 @@ export const STRINGS: Record<LocaleName, UIStrings> = {
     paymentIntro:
       "This is a fake card form for the CloudBox demo. Nothing is sent to a server, no card data is stored, and nothing is charged.",
     paymentDemoLabel: "Demo only. No real payment.",
-    paymentTestCards:
-      "Test cards: 4242 4242 4242 4242 succeeds. 4000 0000 0000 0002 is declined.",
+    paymentTestCards: "Test cards: 4242 4242 4242 4242 succeeds. 4000 0000 0000 0002 is declined.",
     panLabel: "Card number",
     expiryLabel: "Expiry (MM/YY)",
     cvcLabel: "CVC",
@@ -163,9 +164,11 @@ export const STRINGS: Record<LocaleName, UIStrings> = {
     comingSoonHeading: "Als Nächstes kommt die Planauswahl",
     comingSoonBody:
       "Das ist die App-Hülle: Themes, Bewegung und Sprache. Die Auswahl eines Speicherplans und der Checkout folgen in den nächsten Schritten.",
-    fictionalNote: "CloudBox Storage ist ein fiktives Produkt. Dies ist kein echter Checkout und es wird keine Zahlung ausgeführt.",
+    fictionalNote:
+      "CloudBox Storage ist ein fiktives Produkt. Dies ist kein echter Checkout und es wird keine Zahlung ausgeführt.",
     planHeading: "Wählen Sie Ihren Plan",
-    planIntro: "Wählen Sie die Laufzeit, die Speichergröße und ob Sie die gesamte Laufzeit im Voraus mit 10 % Rabatt zahlen.",
+    planIntro:
+      "Wählen Sie die Laufzeit, die Speichergröße und ob Sie die gesamte Laufzeit im Voraus mit 10 % Rabatt zahlen.",
     durationLegend: "Laufzeit",
     durationLabel: (months) => (months === 1 ? "1 Monat" : `${months} Monate`),
     storageLegend: "Speicher",
@@ -182,7 +185,8 @@ export const STRINGS: Record<LocaleName, UIStrings> = {
     continue: "Weiter",
     back: "Zurück",
     detailsHeading: "Ihre Angaben",
-    detailsIntro: "Diese Angaben bleiben für den Demo-Checkout in diesem Browser. Es wird nichts an einen Server gesendet.",
+    detailsIntro:
+      "Diese Angaben bleiben für den Demo-Checkout in diesem Browser. Es wird nichts an einen Server gesendet.",
     nameLabel: "Vollständiger Name",
     emailLabel: "E-Mail",
     termsLabel: "Ich stimme den fiktiven Bedingungen dieser Demo zu",
@@ -201,7 +205,8 @@ export const STRINGS: Record<LocaleName, UIStrings> = {
     orderNumberLabel: "Bestellnummer",
     confirmName: "Name",
     confirmEmail: "E-Mail",
-    paymentPending: "Dies war eine simulierte Demo-Zahlung. Es wurde keine Karte belastet oder gespeichert.",
+    paymentPending:
+      "Dies war eine simulierte Demo-Zahlung. Es wurde keine Karte belastet oder gespeichert.",
     upfrontOn: "Ja, 10 % Rabatt",
     upfrontOff: "Kein Vorauszahlungsrabatt",
     paymentHeading: "Demo-Zahlung",

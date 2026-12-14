@@ -21,13 +21,15 @@ export const DEFAULT_DETAILS: DetailsDraft = {
 
 export type DetailsField = "name" | "email" | "termsAccepted";
 
-export function validateDetails(draft: DetailsDraft): {
-  ok: true;
-  value: Details;
-} | {
-  ok: false;
-  errors: Partial<Record<DetailsField, true>>;
-} {
+export function validateDetails(draft: DetailsDraft):
+  | {
+      ok: true;
+      value: Details;
+    }
+  | {
+      ok: false;
+      errors: Partial<Record<DetailsField, true>>;
+    } {
   const parsed = detailsSchema.safeParse(draft);
   if (parsed.success) return { ok: true, value: parsed.data };
   const errors: Partial<Record<DetailsField, true>> = {};
